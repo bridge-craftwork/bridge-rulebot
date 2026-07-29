@@ -17,13 +17,13 @@ jobs:
           targets: wasm32-unknown-unknown
 
       - name: Format check
-        run: cargo fmt --check
+        run: cargo fmt --all -- --check
 
       - name: Clippy
-        run: cargo clippy --all-targets -- -D warnings
+        run: cargo clippy --workspace --all-targets -- -D warnings
 
       - name: Test
-        run: cargo test
+        run: cargo test --workspace
 
       - name: WASM cleanliness
         run: cargo check --target wasm32-unknown-unknown
@@ -56,8 +56,8 @@ jobs:
       - name: Wrapper checks (fmt + clippy)
         working-directory: wasm
         run: |
-          cargo fmt --check
-          cargo clippy --all-targets -- -D warnings
+          cargo fmt --all -- --check
+          cargo clippy --workspace --all-targets -- -D warnings
 
       # Graceful skip: before the token exists, still run the checks/build above
       # but don't fail on the cross-repo push. Secrets can't be used in `if`
